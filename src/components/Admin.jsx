@@ -1,7 +1,7 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import Stage from './Stage.jsx';
 import { useRun, useUI } from './ui.jsx';
-import { eligible, left, norm, sortedPrizes, valid } from '../store.js';
+import { baixarResultados, eligible, left, norm, sortedPrizes, valid } from '../store.js';
 import { lerParticipantes, lerPremios, lerListaColada } from '../planilha.js';
 
 const TABS = [
@@ -394,7 +394,7 @@ function Resultados({ s }) {
       <h2>Resultados</h2>
       <p className="muted">Sorteios anulados ficam riscados e não contam para o prêmio.</p>
       <div className="row" style={{ marginBottom: 12 }}>
-        <a className="btn primary" href={`/api/resultados.csv?token=${encodeURIComponent(s.token)}`}>Baixar planilha (.csv)</a>
+        <button className="primary" disabled={!l.length} onClick={() => baixarResultados(st.resultados)}>Baixar planilha (.csv)</button>
         <button
           className="danger"
           disabled={!l.length}
@@ -452,7 +452,7 @@ function Config({ s }) {
       </form>
       <div className="card">
         <h2>Restaurar padrão</h2>
-        <p className="muted">Volta para a lista original de 299 colaboradores e os 3 prêmios (Liquidificador, Furadeira e R$ 100,00), e apaga todos os resultados.</p>
+        <p className="muted">Volta para a lista original de 23 colaboradores e os 3 prêmios (Liquidificador, Furadeira e R$ 100,00), e apaga todos os resultados.</p>
         <button
           className="danger"
           onClick={async () => { if (await confirm('Restaurar o padrão?', 'Participantes, prêmios, resultados e configurações voltam ao original. Não dá para desfazer.', 'Restaurar')) run('restaurarPadrao', {}, 'Dados padrão restaurados.'); }}
